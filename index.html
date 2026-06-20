@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced Fitness Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <h1>Fitness Tracker</h1>
+    <ul>
+      <li><a href="#" onclick="navigate('home')">Home</a></li>
+      <li><a href="#" onclick="navigate('workout')">Workout</a></li>
+      <li><a href="#" onclick="navigate('nutrition')">Nutrition</a></li>
+      <li><a href="#" onclick="navigate('progress')">Progress</a></li>
+      <li><a href="#" onclick="navigate('profile')">Profile</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h2>Your Fitness Journey Starts Here</h2>
+    <p>Track workouts, meals, and progress all in one place.</p>
+    <button onclick="openModal()">Learn More</button>
+  </header>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="home" class="page active">
+      <h2>Dashboard</h2>
+      <div class="flex-stats">
+        <div class="card">Calories Today: <span id="caloriesToday">0</span></div>
+        <div class="card">Workouts Done: <span id="workoutsDone">0</span></div>
+        <div class="card">Latest Weight: <span id="latestWeight">--</span></div>
+      </div>
+    </section>
+
+    <!-- Workout Grid -->
+    <section id="workout" class="page">
+      <h2>Weekly Workout Plan</h2>
+      <div class="grid-layout">
+        <div class="grid-item">Monday – Chest & Triceps</div>
+        <div class="grid-item">Tuesday – Back & Biceps</div>
+        <div class="grid-item">Wednesday – Cardio</div>
+        <div class="grid-item">Thursday – Legs</div>
+        <div class="grid-item">Friday – Shoulders</div>
+        <div class="grid-item">Saturday – Core</div>
+        <div class="grid-item">Sunday – Rest</div>
+      </div>
+    </section>
+
+    <!-- Nutrition -->
+    <section id="nutrition" class="page">
+      <h2>Nutrition Tracker</h2>
+      <form id="nutritionForm">
+        <input type="text" id="meal" placeholder="Meal">
+        <input type="number" id="calories" placeholder="Calories">
+        <button type="button" onclick="saveMeal()">Add Meal</button>
+      </form>
+      <ul id="mealList"></ul>
+    </section>
+
+    <!-- Progress -->
+    <section id="progress" class="page">
+      <h2>Progress Tracker</h2>
+      <form id="progressForm">
+        <input type="number" id="weightProgress" placeholder="Current Weight">
+        <button type="button" onclick="saveProgress()">Save</button>
+      </form>
+      <ul id="progressList"></ul>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile" class="page">
+      <h2>Profile</h2>
+      <form id="profileForm">
+        <input type="text" id="name" placeholder="Name">
+        <input type="number" id="age" placeholder="Age">
+        <input type="number" id="height" placeholder="Height (cm)">
+        <input type="number" id="weight" placeholder="Weight (kg)">
+        <input type="text" id="goal" placeholder="Goal">
+        <button type="button" onclick="saveProfile()">Save</button>
+      </form>
+      <div id="profileData"></div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="infoModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>About Fitness Tracker</h2>
+      <p>This app helps you track workouts, meals, and progress using modern web layouts and HTML5 APIs.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
